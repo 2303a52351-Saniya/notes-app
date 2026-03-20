@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<div class="page-container narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Upload Note</h1>
+      <p class="page-subtitle">Share your knowledge with the community</p>
+    </div>
+    <a href="/notes" class="btn btn-ghost">&larr; Back</a>
+  </div>
+
+  <div class="form-card">
+    <form action="/notes" method="POST" enctype="multipart/form-data" class="note-form">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="title">Title <span class="required">*</span></label>
+          <input type="text" id="title" name="title" placeholder="e.g. Calculus Chapter 3 Notes" required maxlength="150" />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="e.g. Mathematics, Physics…" maxlength="60" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" placeholder="What's in this note? Key topics, chapters covered, etc." maxlength="1000"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="tags">Tags <span class="label-hint">(comma-separated)</span></label>
+        <input type="text" id="tags" name="tags" placeholder="e.g. calculus, integration, math" />
+      </div>
+
+      <div class="form-group">
+        <label for="file">Attach File <span class="label-hint">(PDF, DOC, TXT, Images — max 10MB)</span></label>
+        <div class="file-drop-zone" id="dropZone">
+          <input type="file" id="file" name="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" class="file-input" />
+          <div class="file-drop-content">
+            <div class="file-drop-icon">⬆</div>
+            <p>Drag & drop or <label for="file" class="file-label-link">click to browse</label></p>
+            <p class="file-hint">PDF, DOC, DOCX, TXT, PNG, JPG up to 10MB</p>
+          </div>
+          <div class="file-selected" id="fileSelected" style="display:none">
+            <span class="file-selected-name" id="fileName"></span>
+            <button type="button" class="file-clear" id="fileClear">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group form-group-inline">
+        <label class="toggle-label">
+          <input type="checkbox" name="isPublic" id="isPublic" class="toggle-input" />
+          <span class="toggle-switch"></span>
+          <span class="toggle-text">Make this note public</span>
+        </label>
+        <p class="toggle-hint">Public notes are visible to all users on NoteVault.</p>
+      </div>
+
+      <div class="form-actions">
+        <a href="/notes" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">Upload Note</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

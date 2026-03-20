@@ -1,0 +1,93 @@
+<%- include('../partials/header') %>
+
+<div class="page-container narrow">
+  <div class="page-header">
+    <a href="/notes" class="btn btn-ghost">&larr; All Notes</a>
+    <% if (isOwner) { %>
+    <div style="display:flex;gap:8px;">
+      <a href="/notes/<%= note._id %>/edit" class="btn btn-ghost">Edit</a>
+      <form action="/notes/<%= note._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this note permanently?')">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+    <% } %>
+  </div>
+
+  <div class="note-detail-card">
+    <div class="note-detail-header">
+      <div class="note-meta-row">
+        <span class="note-subject large"><%= note.subject %></span>
+        <span class="note-visibility <%= note.isPublic ? 'public' : 'private' %> large">
+          <%= note.isPublic ? '⊙ Public' : '◻ Private' %>
+        </span>
+        <span class="note-views">👁 <%= note.views %> views</span>
+      </div>
+      <h1 class="note-detail-title"><%= note.title %></h1>
+      <div class="note-detail-meta">
+        <a href="/profile/<%= note.author._id %>" class="note-author-link">
+          <div class="author-avatar-sm">
+            <% if (note.author.avatar) { %>
+              <img src="/uploads/<%= note.author.avatar %>" alt="" />
+            <% } else { %>
+              <span><%= note.author.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <span><%= note.author.name %></span>
+        </a>
+        <span class="dot">·</span>
+        <span><%= new Date(note.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+        <% if (note.updatedAt > note.createdAt) { %>
+          <span class="dot">·</span>
+          <span class="updated-label">Updated <%= new Date(note.updatedAt).toLocaleDateString() %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (note.description) { %>
+    <div class="note-detail-body">
+      <h3>Description</h3>
+      <p><%= note.description %></p>
+    </div>
+    <% } %>
+
+    <% if (note.tags && note.tags.length > 0) { %>
+    <div class="note-detail-tags">
+      <% note.tags.forEach(tag => { %>
+        <span class="tag">#<%= tag %></span>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <% if (note.file && note.file.filename) { %>
+    <div class="note-file-section">
+      <h3>Attached File</h3>
+      <div class="file-preview-card">
+        <div class="file-preview-icon">
+          <% if (note.file.mimetype === 'application/pdf') { %>PDF
+          <% } else if (note.file.mimetype && note.file.mimetype.startsWith('image/')) { %>IMG
+          <% } else { %>DOC<% } %>
+        </div>
+        <div class="file-preview-info">
+          <strong><%= note.file.originalName %></strong>
+          <span><%= note.fileSizeDisplay %></span>
+        </div>
+        <a href="/uploads/<%= note.file.filename %>" target="_blank" class="btn btn-primary" download="<%= note.file.originalName %>">
+          ↓ Download
+        </a>
+      </div>
+
+      <% if (note.file.mimetype === 'application/pdf') { %>
+      <div class="pdf-viewer">
+        <iframe src="/uploads/<%= note.file.filename %>" width="100%" height="600px" frameborder="0"></iframe>
+      </div>
+      <% } else if (note.file.mimetype && note.file.mimetype.startsWith('image/')) { %>
+      <div class="image-preview">
+        <img src="/uploads/<%= note.file.filename %>" alt="Note attachment" />
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

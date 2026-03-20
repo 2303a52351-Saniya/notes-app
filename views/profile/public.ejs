@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<div class="page-container narrow">
+  <a href="/notes" class="btn btn-ghost" style="margin-bottom:24px;display:inline-block;">&larr; Back to Notes</a>
+
+  <div class="profile-header-card">
+    <div class="profile-avatar-wrap">
+      <% if (profileUser.avatar) { %>
+        <img src="/uploads/<%= profileUser.avatar %>" alt="Avatar" class="profile-avatar" />
+      <% } else { %>
+        <div class="profile-avatar profile-avatar-placeholder">
+          <%= profileUser.name.charAt(0).toUpperCase() %>
+        </div>
+      <% } %>
+    </div>
+    <div class="profile-info">
+      <h1 class="profile-name"><%= profileUser.name %></h1>
+      <% if (profileUser.bio) { %>
+        <p class="profile-bio"><%= profileUser.bio %></p>
+      <% } %>
+      <p class="profile-joined">Member since <%= new Date(profileUser.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Public Notes by <%= profileUser.name %></h2>
+      <span class="badge"><%= publicNotes.length %> notes</span>
+    </div>
+    <% if (publicNotes.length === 0) { %>
+      <div class="empty-state">
+        <p>No public notes shared yet.</p>
+      </div>
+    <% } else { %>
+    <div class="notes-grid">
+      <% publicNotes.forEach(note => { %>
+        <div class="note-card">
+          <div class="note-card-header">
+            <span class="note-subject"><%= note.subject %></span>
+            <span class="note-views">👁 <%= note.views %></span>
+          </div>
+          <h3 class="note-title"><a href="/notes/<%= note._id %>"><%= note.title %></a></h3>
+          <% if (note.description) { %>
+            <p class="note-desc"><%= note.description.substring(0, 100) %><%= note.description.length > 100 ? '…' : '' %></p>
+          <% } %>
+          <% if (note.tags && note.tags.length > 0) { %>
+          <div class="note-tags">
+            <% note.tags.slice(0,3).forEach(tag => { %>
+              <span class="tag">#<%= tag %></span>
+            <% }) %>
+          </div>
+          <% } %>
+          <div class="note-footer">
+            <span class="note-date"><%= new Date(note.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+          </div>
+          <div class="note-actions">
+            <a href="/notes/<%= note._id %>" class="btn btn-sm">View</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

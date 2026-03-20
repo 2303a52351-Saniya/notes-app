@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<div class="page-container narrow">
+  <div class="profile-header-card">
+    <div class="profile-avatar-wrap">
+      <% if (profileUser.avatar) { %>
+        <img src="/uploads/<%= profileUser.avatar %>" alt="Avatar" class="profile-avatar" />
+      <% } else { %>
+        <div class="profile-avatar profile-avatar-placeholder">
+          <%= profileUser.name.charAt(0).toUpperCase() %>
+        </div>
+      <% } %>
+    </div>
+    <div class="profile-info">
+      <h1 class="profile-name"><%= profileUser.name %></h1>
+      <p class="profile-email"><%= profileUser.email %></p>
+      <% if (profileUser.bio) { %>
+        <p class="profile-bio"><%= profileUser.bio %></p>
+      <% } %>
+      <p class="profile-joined">Member since <%= new Date(profileUser.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) %></p>
+    </div>
+    <a href="/profile/edit" class="btn btn-ghost">Edit Profile</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid compact">
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.notesCount %></div>
+      <div class="stat-label">Total Notes</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="stat-value"><%= stats.publicNotesCount %></div>
+      <div class="stat-label">Public Notes</div>
+    </div>
+  </div>
+
+  <!-- Recent Notes -->
+  <section class="section">
+    <div class="section-header">
+      <h2>My Notes</h2>
+      <a href="/notes?filter=mine" class="section-link">View all &rarr;</a>
+    </div>
+    <% if (recentNotes.length === 0) { %>
+      <div class="empty-state">
+        <p>No notes yet. <a href="/notes/new">Upload your first note</a>.</p>
+      </div>
+    <% } else { %>
+    <div class="notes-list">
+      <% recentNotes.forEach(note => { %>
+        <div class="note-list-item">
+          <div class="note-list-info">
+            <a href="/notes/<%= note._id %>" class="note-list-title"><%= note.title %></a>
+            <span class="note-subject sm"><%= note.subject %></span>
+          </div>
+          <div class="note-list-meta">
+            <span class="note-visibility <%= note.isPublic ? 'public' : 'private' %>">
+              <%= note.isPublic ? '⊙ Public' : '◻ Private' %>
+            </span>
+            <span class="note-date"><%= new Date(note.createdAt).toLocaleDateString() %></span>
+            <a href="/notes/<%= note._id %>/edit" class="btn btn-sm btn-ghost">Edit</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

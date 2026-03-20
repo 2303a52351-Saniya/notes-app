@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<div class="error-page">
+  <div class="error-code">500</div>
+  <h1>Server Error</h1>
+  <p>Something went wrong on our end. Please try again later.</p>
+  <% if (typeof error !== 'undefined' && process && process.env && process.env.NODE_ENV === 'development') { %>
+    <pre class="error-detail"><%= error %></pre>
+  <% } %>
+  <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+</div>
+<%- include('partials/footer') %>

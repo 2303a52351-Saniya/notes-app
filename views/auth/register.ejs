@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-icon large">◈</span>
+      <h1>NoteVault</h1>
+      <p>Create your free account</p>
+    </div>
+
+    <form action="/register" method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password <span class="label-hint">(min 6 chars)</span></label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a href="/login">Sign in &rarr;</a>
+    </p>
+  </div>
+  <div class="auth-visual">
+    <div class="visual-grid">
+      <div class="vg-card accent"><div class="vg-icon">◈</div><div class="vg-bar" style="width:80%"></div><div class="vg-bar" style="width:55%"></div></div>
+      <div class="vg-card"><div class="vg-bar" style="width:70%"></div><div class="vg-bar" style="width:85%"></div><div class="vg-bar" style="width:50%"></div></div>
+      <div class="vg-card dim"><div class="vg-bar" style="width:65%"></div><div class="vg-bar" style="width:40%"></div></div>
+      <div class="vg-card"><div class="vg-icon">PDF</div><div class="vg-bar" style="width:90%"></div><div class="vg-bar" style="width:60%"></div></div>
+    </div>
+    <h2>Your notes.<br/>Your knowledge.</h2>
+    <p>Upload PDFs, documents, and notes. Share publicly or keep them private. Discover what others are learning.</p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

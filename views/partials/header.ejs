@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — NoteVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/dashboard" class="nav-brand">
+      <span class="brand-icon">◈</span>
+      NoteVault
+    </a>
+    <% if (user) { %>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <a href="/notes" class="nav-link">Notes</a>
+      <a href="/notes/new" class="nav-link nav-upload">+ Upload</a>
+      <div class="nav-user">
+        <a href="/profile" class="nav-avatar">
+          <% if (user.avatar) { %>
+            <img src="/uploads/<%= user.avatar %>" alt="avatar" />
+          <% } else { %>
+            <span><%= user.name.charAt(0).toUpperCase() %></span>
+          <% } %>
+        </a>
+        <div class="nav-dropdown">
+          <a href="/profile">Profile</a>
+          <a href="/profile/edit">Settings</a>
+          <form action="/logout" method="POST">
+            <button type="submit">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <% } else { %>
+    <div class="nav-links">
+      <a href="/login" class="nav-link">Sign In</a>
+      <a href="/register" class="nav-link nav-upload">Get Started</a>
+    </div>
+    <% } %>
+  </nav>
+
+  <div class="flash-container">
+    <% if (success && success.length > 0) { %>
+      <div class="flash flash-success"><span>✓</span> <%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="flash flash-error"><span>✕</span> <%= error[0] %></div>
+    <% } %>
+  </div>

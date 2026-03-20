@@ -1,0 +1,108 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Welcome back, <strong><%= user.name %></strong></p>
+    </div>
+    <a href="/notes/new" class="btn btn-primary">+ Upload Note</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.totalNotes %></div>
+      <div class="stat-label">Total Notes</div>
+      <div class="stat-icon">◈</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="stat-value"><%= stats.publicNotes %></div>
+      <div class="stat-label">Public Notes</div>
+      <div class="stat-icon">⊙</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.privateNotes %></div>
+      <div class="stat-label">Private Notes</div>
+      <div class="stat-icon">◻</div>
+    </div>
+  </div>
+
+  <!-- My Recent Notes -->
+  <section class="section">
+    <div class="section-header">
+      <h2>My Recent Notes</h2>
+      <a href="/notes?filter=mine" class="section-link">View all &rarr;</a>
+    </div>
+    <% if (myNotes.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">◈</div>
+        <p>No notes yet. <a href="/notes/new">Upload your first note</a>.</p>
+      </div>
+    <% } else { %>
+    <div class="notes-grid">
+      <% myNotes.forEach(note => { %>
+        <div class="note-card">
+          <div class="note-card-header">
+            <span class="note-subject"><%= note.subject %></span>
+            <span class="note-visibility <%= note.isPublic ? 'public' : 'private' %>">
+              <%= note.isPublic ? '⊙ Public' : '◻ Private' %>
+            </span>
+          </div>
+          <h3 class="note-title"><a href="/notes/<%= note._id %>"><%= note.title %></a></h3>
+          <% if (note.description) { %>
+            <p class="note-desc"><%= note.description.substring(0, 100) %><%= note.description.length > 100 ? '…' : '' %></p>
+          <% } %>
+          <div class="note-footer">
+            <% if (note.file) { %>
+              <span class="note-file-badge"><%= note.file.originalName %></span>
+            <% } %>
+            <span class="note-date"><%= new Date(note.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></span>
+          </div>
+          <div class="note-actions">
+            <a href="/notes/<%= note._id %>" class="btn btn-sm">View</a>
+            <a href="/notes/<%= note._id %>/edit" class="btn btn-sm btn-ghost">Edit</a>
+            <form action="/notes/<%= note._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this note?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+
+  <!-- Community Notes -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Community Notes</h2>
+      <a href="/notes?filter=public" class="section-link">Browse all &rarr;</a>
+    </div>
+    <% if (publicNotes.length === 0) { %>
+      <div class="empty-state">
+        <p>No community notes yet. Be the first to share!</p>
+      </div>
+    <% } else { %>
+    <div class="notes-grid">
+      <% publicNotes.forEach(note => { %>
+        <div class="note-card note-card-community">
+          <div class="note-card-header">
+            <span class="note-subject"><%= note.subject %></span>
+            <span class="note-views">👁 <%= note.views %></span>
+          </div>
+          <h3 class="note-title"><a href="/notes/<%= note._id %>"><%= note.title %></a></h3>
+          <% if (note.description) { %>
+            <p class="note-desc"><%= note.description.substring(0, 100) %><%= note.description.length > 100 ? '…' : '' %></p>
+          <% } %>
+          <div class="note-footer">
+            <a href="/profile/<%= note.author._id %>" class="note-author">by <%= note.author.name %></a>
+            <span class="note-date"><%= new Date(note.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>
